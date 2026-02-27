@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Tático - Ordem Paranormal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <header class="top-bar">
+        <div class="logo-area">
+            <h1>ORDO ALVARUS <span>// TERMINAL DE AGENTE</span></h1>
+        </div>
+        <div class="toolbar">
+            <button type="button" class="btn-system" onclick="App.exportarFicha()">[ EXPORTAR DADOS ]</button>
+            <input type="file" id="import-file" accept=".json" style="display: none;" onchange="App.importarFicha(event)">
+            <button type="button" class="btn-system highlight" onclick="document.getElementById('import-file').click()">[ IMPORTAR DADOS ]</button>
+        </div>
+    </header>
+
+    <form id="ficha-form" class="tactical-board">
+        
+        <aside class="panel left-panel">
+            <section class="hud-box">
+                <h2 class="hud-title">Identificação</h2>
+                <div class="input-grid">
+                    <input type="text" id="nome" name="nome" placeholder="NOME DO AGENTE">
+                    <input type="text" id="classe" name="classe" placeholder="CLASSE / ORIGEM">
+                </div>
+            </section>
+
+            <section class="hud-box">
+                <h2 class="hud-title">Sinais Vitais</h2>
+                <div class="vitals-container">
+                    <div class="vital-hud pv" data-vital="pv">
+                        <div class="vital-info">
+                            <span class="label">PV</span>
+                            <div class="values"><span class="current" contenteditable="true" id="pv-current">0</span>/<span class="max" contenteditable="true" id="pv-max">0</span></div>
+                        </div>
+                        <div class="bar-container"><div class="bar-fill" style="width: 0%"></div></div>
+                    </div>
+                    <div class="vital-hud pe" data-vital="pe">
+                        <div class="vital-info">
+                            <span class="label">PD</span>
+                            <div class="values"><span class="current" contenteditable="true" id="pe-current">0</span>/<span class="max" contenteditable="true" id="pe-max">0</span></div>
+                        </div>
+                        <div class="bar-container"><div class="bar-fill" style="width: 0%"></div></div>
+                    </div>
+                    <div class="vital-hud san" data-vital="san">
+                        <div class="vital-info">
+                            <span class="label">SAN</span>
+                            <div class="values"><span class="current" contenteditable="true" id="san-current">0</span>/<span class="max" contenteditable="true" id="san-max">0</span></div>
+                        </div>
+                        <div class="bar-container"><div class="bar-fill" style="width: 0%"></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="hud-box">
+                <h2 class="hud-title">Núcleo de Atributos</h2>
+                <div class="atributos-grid">
+                    </div>
+            </section>
+
+            <section class="hud-box defense-hud">
+                <div class="def-box">
+                    <span>DEFESA</span>
+                    <h3 id="defesa-total">10</h3>
+                    <small>10 + AGI(<span id="def-agi">1</span>) + EQ(<input type="number" id="def-equip" value="0" oninput="App.calcularDefesa()">)</small>
+                </div>
+                <div class="def-box">
+                    <span>DESLOCAMENTO</span>
+                    <h3><input type="number" id="deslocamento" value="9" oninput="App.salvarValoresSimples()"></h3>
+                    <small>Metros</small>
+                </div>
+            </section>
+        </aside>
+
+        <main class="panel center-panel">
+            <section class="hud-box">
+                <h2 class="hud-title">Aptidões Táticas (Perícias)</h2>
+                <div id="lista-pericias" class="pericias-grid">
+                    </div>
+            </section>
+
+            <section class="hud-box">
+                <div class="hud-header">
+                    <h2 class="hud-title">Arsenal Ofensivo</h2>
+                    <button type="button" class="btn-action" onclick="App.adicionarArma()">+ ADD ARMA</button>
+                </div>
+                <div id="lista-armas" class="armas-list">
+                    </div>
+            </section>
+        </main>
+
+        <aside class="panel right-panel">
+            <section class="hud-box">
+                <div class="hud-header">
+                    <h2 class="hud-title">Inventário</h2>
+                    <div class="peso-tracker">PESO: <span id="peso-atual">0</span>/<span id="peso-max">0</span></div>
+                    <button type="button" class="btn-action" onclick="App.adicionarItem()">+ ADD ITEM</button>
+                </div>
+                <div id="lista-inventario" class="inventario-list">
+                    </div>
+            </section>
+
+            <section class="hud-box">
+                <h2 class="hud-title">Arquivos Confidenciais</h2>
+                <textarea id="anotacoes" class="terminal-textarea" placeholder="> Insira os dados da investigação, rituais ou lore do agente aqui..."></textarea>
+            </section>
+
+            <section class="hud-box log-box">
+                <h2 class="hud-title">Console de Sistema</h2>
+                <div id="log-console" class="terminal-log">
+                    > Conexão estabelecida com Ordo Realitas...
+                </div>
+            </section>
+        </aside>
+
+    </form>
+
+    <script src="app.js"></script>
+</body>
+</html>
